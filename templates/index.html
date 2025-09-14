@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduShare - Online Notes Sharing Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .file-upload-area {
+            border: 2px dashed #cbd5e0;
+            transition: all 0.3s ease;
+        }
+        .file-upload-area.dragover {
+            border-color: #667eea;
+            background-color: #f7fafc;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="gradient-bg shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-graduation-cap text-white text-2xl mr-3"></i>
+                    <span class="text-white text-xl font-bold">EduShare Portal</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showSection('browse')" class="text-white hover:text-gray-200 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-search mr-1"></i> Browse Notes
+                    </button>
+                    <button onclick="showSection('upload')" class="text-white hover:text-gray-200 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-upload mr-1"></i> Upload
+                    </button>
+                    <button onclick="showSection('profile')" class="text-white hover:text-gray-200 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-user mr-1"></i> Profile
+                    </button>
+                    <div id="authButtons" class="flex items-center space-x-2">
+                        <button onclick="showLoginModal()" class="bg-white bg-opacity-20 text-white px-4 py-2 rounded-lg hover:bg-opacity-30 transition-colors">
+                            <i class="fas fa-sign-in-alt mr-1"></i> Login
+                        </button>
+                        <button onclick="showRegisterModal()" class="bg-white text-blue-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-user-plus mr-1"></i> Register
+                        </button>
+                    </div>
+                    <div id="userInfo" class="hidden flex items-center space-x-2">
+                        <span class="text-white">Welcome, <span id="userName"></span></span>
+                        <button onclick="logout()" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition-colors">
+                            <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section">
+            <!-- Welcome Banner -->
+            <div class="gradient-bg rounded-lg p-8 mb-8 text-white">
+                <h1 class="text-3xl font-bold mb-2">Welcome to EduShare Portal</h1>
+                <p class="text-lg opacity-90">Your centralized platform for sharing and accessing academic notes</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg p-6 shadow-md card-hover">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                            <i class="fas fa-file-alt text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Total Notes</p>
+                            <p class="text-2xl font-semibold text-gray-900" id="totalNotes">247</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg p-6 shadow-md card-hover">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-green-100 text-green-600">
+                            <i class="fas fa-book text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Subjects</p>
+                            <p class="text-2xl font-semibold text-gray-900">12</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg p-6 shadow-md card-hover">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-purple-100 text-purple-600">
+                            <i class="fas fa-download text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Downloads</p>
+                            <p class="text-2xl font-semibold text-gray-900">1,234</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg p-6 shadow-md card-hover">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-orange-100 text-orange-600">
+                            <i class="fas fa-users text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Active Users</p>
+                            <p class="text-2xl font-semibold text-gray-900">89</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold text-gray-900 mb-4">Recent Activity</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <i class="fas fa-upload text-green-500 mr-3"></i>
+                        <div>
+                            <p class="text-sm font-medium">New notes uploaded: "Data Structures - Chapter 5"</p>
+                            <p class="text-xs text-gray-500">2 hours ago by Prof. Johnson</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <i class="fas fa-download text-blue-500 mr-3"></i>
+                        <div>
+                            <p class="text-sm font-medium">"Calculus II - Integration Techniques" downloaded 15 times</p>
+                            <p class="text-xs text-gray-500">4 hours ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <i class="fas fa-star text-yellow-500 mr-3"></i>
+                        <div>
+                            <p class="text-sm font-medium">"Physics Lab Manual" received 5-star rating</p>
+                            <p class="text-xs text-gray-500">1 day ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Browse Section -->
+        <div id="browse" class="section hidden">
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Browse Notes</h2>
+                
+                <!-- Search and Filters -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="md:col-span-2">
+                        <input type="text" id="searchInput" placeholder="Search notes..." 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <select id="subjectFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="">All Subjects</option>
+                        <option value="mathematics">Mathematics</option>
+                        <option value="physics">Physics</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="computer-science">Computer Science</option>
+                        <option value="biology">Biology</option>
+                        <option value="english">English</option>
+                    </select>
+                    <select id="semesterFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="">All Semesters</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Notes Grid -->
+            <div id="notesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Notes will be populated here -->
+            </div>
+        </div>
+
+        <!-- Upload Section -->
+        <div id="upload" class="section hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Upload Notes</h2>
+                
+                <form id="uploadForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Title</label>
+                            <input type="text" id="noteTitle" required
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                   placeholder="Enter note title">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                            <select id="noteSubject" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <option value="">Select Subject</option>
+                                <option value="mathematics">Mathematics</option>
+                                <option value="physics">Physics</option>
+                                <option value="chemistry">Chemistry</option>
+                                <option value="computer-science">Computer Science</option>
+                                <option value="biology">Biology</option>
+                                <option value="english">English</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Semester</label>
+                            <select id="noteSemester" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <option value="">Select Semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Author</label>
+                            <input type="text" id="noteAuthor" required
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                   placeholder="Your name">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                        <textarea id="noteDescription" rows="3"
+                                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                  placeholder="Brief description of the notes"></textarea>
+                    </div>
+
+                    <!-- File Upload Area -->
+                    <div class="file-upload-area rounded-lg p-8 text-center" id="fileUploadArea">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                        <p class="text-lg font-medium text-gray-600 mb-2">Drag and drop your files here</p>
+                        <p class="text-sm text-gray-500 mb-4">or click to browse</p>
+                        <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.txt,.ppt,.pptx" class="hidden">
+                        <button type="button" onclick="document.getElementById('fileInput').click()" 
+                                class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Choose Files
+                        </button>
+                    </div>
+
+                    <!-- Selected Files Display -->
+                    <div id="selectedFiles" class="hidden">
+                        <h3 class="text-sm font-medium text-gray-700 mb-2">Selected Files:</h3>
+                        <div id="filesList" class="space-y-2"></div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition-colors font-medium">
+                        <i class="fas fa-upload mr-2"></i>Upload Notes
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div id="profile" class="section hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Profile Info -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="text-center">
+                            <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-user text-white text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">John Doe</h3>
+                            <p class="text-gray-600">Computer Science Student</p>
+                            <p class="text-sm text-gray-500 mt-2">Member since Jan 2024</p>
+                        </div>
+                        <div class="mt-6 space-y-4">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Notes Uploaded:</span>
+                                <span class="font-semibold">12</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Downloads:</span>
+                                <span class="font-semibold">156</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Rating:</span>
+                                <div class="flex items-center">
+                                    <span class="text-yellow-500">★★★★★</span>
+                                    <span class="ml-1 text-sm text-gray-600">(4.8)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Uploads -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">My Uploads</h3>
+                        <div class="space-y-4" id="myUploads">
+                            <!-- User's uploads will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 max-w-md mx-4">
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Login</h3>
+                <p class="text-gray-600">Sign in to your account</p>
+            </div>
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                    <input type="text" id="loginUsername" required
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" id="loginPassword" required
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+                    Login
+                </button>
+            </form>
+            <div class="text-center mt-4">
+                <button onclick="closeLoginModal()" class="text-gray-500 hover:text-gray-700">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 max-w-md mx-4">
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Register</h3>
+                <p class="text-gray-600">Create a new account</p>
+            </div>
+            <form id="registerForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input type="text" id="registerFullName" required
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                    <input type="text" id="registerUsername" required
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email" id="registerEmail" required
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Role</label>
+                    <select id="registerRole" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Role</option>
+                        <option value="student">Student</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" id="registerPassword" required
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <button type="submit" class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors">
+                    Register
+                </button>
+            </form>
+            <div class="text-center mt-4">
+                <button onclick="closeRegisterModal()" class="text-gray-500 hover:text-gray-700">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 max-w-md mx-4">
+            <div class="text-center">
+                <i class="fas fa-check-circle text-green-500 text-4xl mb-4"></i>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Success!</h3>
+                <p class="text-gray-600 mb-4" id="successMessage">Your notes have been uploaded successfully.</p>
+                <button onclick="closeModal()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let notesData = [];
+        let userUploads = [];
+        let currentUser = null;
+        let currentPage = 1;
+        let totalPages = 1;
+
+        // API Base URL
+        const API_BASE = '/api';
+
+        // Authentication functions
+        async function login(username, password) {
+            try {
+                const response = await fetch(`${API_BASE}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    currentUser = data.user;
+                    updateAuthUI();
+                    closeLoginModal();
+                    showSuccessModal('Login successful!');
+                    loadStats();
+                } else {
+                    showErrorModal(data.error || 'Login failed');
+                }
+            } catch (error) {
+                showErrorModal('Network error. Please try again.');
+            }
+        }
+
+        async function register(userData) {
+            try {
+                const response = await fetch(`${API_BASE}/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    closeRegisterModal();
+                    showSuccessModal('Registration successful! Please login.');
+                } else {
+                    showErrorModal(data.error || 'Registration failed');
+                }
+            } catch (error) {
+                showErrorModal('Network error. Please try again.');
+            }
+        }
+
+        async function logout() {
+            try {
+                await fetch(`${API_BASE}/logout`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+                
+                currentUser = null;
+                updateAuthUI();
+                showSuccessModal('Logged out successfully!');
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+
+        function updateAuthUI() {
+            const authButtons = document.getElementById('authButtons');
+            const userInfo = document.getElementById('userInfo');
+            const userName = document.getElementById('userName');
+
+            if (currentUser) {
+                authButtons.classList.add('hidden');
+                userInfo.classList.remove('hidden');
+                userName.textContent = currentUser.full_name;
+            } else {
+                authButtons.classList.remove('hidden');
+                userInfo.classList.add('hidden');
+            }
+        }
+
+        // Modal functions
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+        }
+
+        function showRegisterModal() {
+            document.getElementById('registerModal').classList.remove('hidden');
+            document.getElementById('registerModal').classList.add('flex');
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.add('hidden');
+            document.getElementById('registerModal').classList.remove('flex');
+        }
+
+        function showErrorModal(message) {
+            document.getElementById('successMessage').textContent = message;
+            document.getElementById('successModal').querySelector('i').className = 'fas fa-exclamation-circle text-red-500 text-4xl mb-4';
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successModal').classList.add('flex');
+        }
+
+        // API functions
+        async function loadNotes(page = 1) {
+            try {
+                const search = document.getElementById('searchInput')?.value || '';
+                const subject = document.getElementById('subjectFilter')?.value || '';
+                const semester = document.getElementById('semesterFilter')?.value || '';
+                
+                const params = new URLSearchParams({
+                    page: page,
+                    per_page: 12,
+                    ...(search && { search }),
+                    ...(subject && { subject }),
+                    ...(semester && { semester })
+                });
+
+                const response = await fetch(`${API_BASE}/notes?${params}`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    notesData = data.notes;
+                    currentPage = data.current_page;
+                    totalPages = data.pages;
+                    displayNotes(notesData);
+                } else {
+                    showErrorModal('Failed to load notes');
+                }
+            } catch (error) {
+                showErrorModal('Network error loading notes');
+            }
+        }
+
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_BASE}/stats`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('totalNotes').textContent = data.total_notes;
+                    document.querySelector('.grid .bg-white:nth-child(2) .text-2xl').textContent = Object.keys(data.subjects).length;
+                    document.querySelector('.grid .bg-white:nth-child(3) .text-2xl').textContent = data.total_downloads;
+                    document.querySelector('.grid .bg-white:nth-child(4) .text-2xl').textContent = data.total_users;
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function loadUserProfile() {
+            if (!currentUser) return;
+            
+            try {
+                const response = await fetch(`${API_BASE}/user/profile`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Update profile section
+                    document.querySelector('#profile .text-xl').textContent = data.user.full_name;
+                    document.querySelector('#profile .text-gray-600').textContent = `${data.user.role.charAt(0).toUpperCase() + data.user.role.slice(1)}`;
+                    document.querySelector('#profile .text-sm').textContent = `Member since ${new Date(data.user.created_at).toLocaleDateString()}`;
+                    
+                    // Update stats
+                    const statsElements = document.querySelectorAll('#profile .flex.justify-between');
+                    statsElements[0].querySelector('.font-semibold').textContent = data.stats.total_uploads;
+                    statsElements[1].querySelector('.font-semibold').textContent = data.stats.total_downloads;
+                    statsElements[2].querySelector('.text-sm').textContent = `(${data.stats.average_rating})`;
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+
+        async function loadUserNotes() {
+            if (!currentUser) return;
+            
+            try {
+                const response = await fetch(`${API_BASE}/user/notes`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    userUploads = data.notes;
+                    displayUserUploads();
+                }
+            } catch (error) {
+                console.error('Error loading user notes:', error);
+            }
+        }
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            
+            // Load section-specific content
+            if (sectionName === 'browse') {
+                loadNotes();
+            } else if (sectionName === 'profile' && currentUser) {
+                loadUserProfile();
+                loadUserNotes();
+            } else if (sectionName === 'dashboard') {
+                loadStats();
+            }
+        }
+
+        // Display notes in browse section
+        function displayNotes(notes) {
+            const notesGrid = document.getElementById('notesGrid');
+            notesGrid.innerHTML = '';
+
+            if (notes.length === 0) {
+                notesGrid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <i class="fas fa-search text-4xl text-gray-400 mb-4"></i>
+                        <p class="text-gray-500 text-lg">No notes found</p>
+                        <p class="text-gray-400">Try adjusting your search criteria</p>
+                    </div>
+                `;
+                return;
+            }
+
+            notes.forEach(note => {
+                const noteCard = createNoteCard(note);
+                notesGrid.appendChild(noteCard);
+            });
+        }
+
+        // Create note card element
+        function createNoteCard(note) {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-lg shadow-md p-6 card-hover';
+            
+            const subjectColors = {
+                'mathematics': 'bg-blue-100 text-blue-800',
+                'physics': 'bg-green-100 text-green-800',
+                'chemistry': 'bg-purple-100 text-purple-800',
+                'computer-science': 'bg-red-100 text-red-800',
+                'biology': 'bg-yellow-100 text-yellow-800',
+                'english': 'bg-indigo-100 text-indigo-800'
+            };
+
+            const fileTypeIcon = note.file_type === 'PDF' ? 'fas fa-file-pdf text-red-500' : 'fas fa-file text-gray-500';
+
+            card.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                    <span class="px-2 py-1 text-xs font-semibold rounded-full ${subjectColors[note.subject] || 'bg-gray-100 text-gray-800'}">
+                        ${note.subject.replace('-', ' ').toUpperCase()}
+                    </span>
+                    <span class="text-xs text-gray-500">Sem ${note.semester}</span>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">${note.title}</h3>
+                <p class="text-sm text-gray-600 mb-3">${note.description || 'No description available'}</p>
+                <div class="flex items-center justify-between text-xs text-gray-500 mb-4">
+                    <span>By ${note.author}</span>
+                    <span>${new Date(note.upload_date).toLocaleDateString()}</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4 text-xs text-gray-500">
+                        <span><i class="fas fa-download mr-1"></i>${note.download_count}</span>
+                        <span><i class="fas fa-star text-yellow-500 mr-1"></i>${note.rating.toFixed(1)}</span>
+                        <span><i class="${fileTypeIcon} mr-1"></i>${note.file_type}</span>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="rateNote(${note.id})" class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600 transition-colors text-xs">
+                            <i class="fas fa-star mr-1"></i>Rate
+                        </button>
+                        <button onclick="downloadNote(${note.id})" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">
+                            <i class="fas fa-download mr-1"></i>Download
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Search and filter functionality
+        function filterNotes() {
+            loadNotes(1); // Reset to first page when filtering
+        }
+
+        // Event listeners for search and filters
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const subjectFilter = document.getElementById('subjectFilter');
+            const semesterFilter = document.getElementById('semesterFilter');
+            
+            if (searchInput) searchInput.addEventListener('input', debounce(filterNotes, 500));
+            if (subjectFilter) subjectFilter.addEventListener('change', filterNotes);
+            if (semesterFilter) semesterFilter.addEventListener('change', filterNotes);
+        });
+
+        // Debounce function for search input
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // File upload functionality
+        let selectedFiles = [];
+
+        function initializeFileUpload() {
+            const fileUploadArea = document.getElementById('fileUploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const selectedFilesDiv = document.getElementById('selectedFiles');
+            const filesList = document.getElementById('filesList');
+
+            if (!fileUploadArea || !fileInput) return;
+
+            // Drag and drop functionality
+            fileUploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                fileUploadArea.classList.add('dragover');
+            });
+
+            fileUploadArea.addEventListener('dragleave', () => {
+                fileUploadArea.classList.remove('dragover');
+            });
+
+            fileUploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                fileUploadArea.classList.remove('dragover');
+                const files = Array.from(e.dataTransfer.files);
+                handleFileSelection(files);
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files);
+                handleFileSelection(files);
+            });
+
+            function handleFileSelection(files) {
+                if (files.length > 0) {
+                    selectedFiles = files;
+                    selectedFilesDiv.classList.remove('hidden');
+                    filesList.innerHTML = '';
+                    
+                    files.forEach((file, index) => {
+                        const fileItem = document.createElement('div');
+                        fileItem.className = 'flex items-center justify-between p-2 bg-gray-50 rounded';
+                        fileItem.innerHTML = `
+                            <div class="flex items-center">
+                                <i class="fas fa-file text-gray-500 mr-2"></i>
+                                <span class="text-sm">${file.name}</span>
+                                <span class="text-xs text-gray-500 ml-2">(${(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+                            </div>
+                            <button onclick="removeFile(${index})" class="text-red-500 hover:text-red-700">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        `;
+                        filesList.appendChild(fileItem);
+                    });
+                }
+            }
+        }
+
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            if (selectedFiles.length === 0) {
+                document.getElementById('selectedFiles').classList.add('hidden');
+                document.getElementById('fileInput').value = '';
+            } else {
+                // Refresh the file list display
+                const filesList = document.getElementById('filesList');
+                filesList.innerHTML = '';
+                selectedFiles.forEach((file, idx) => {
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'flex items-center justify-between p-2 bg-gray-50 rounded';
+                    fileItem.innerHTML = `
+                        <div class="flex items-center">
+                            <i class="fas fa-file text-gray-500 mr-2"></i>
+                            <span class="text-sm">${file.name}</span>
+                            <span class="text-xs text-gray-500 ml-2">(${(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+                        </div>
+                        <button onclick="removeFile(${idx})" class="text-red-500 hover:text-red-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    filesList.appendChild(fileItem);
+                });
+            }
+        }
+
+        // Upload form submission
+        async function uploadNote() {
+            if (!currentUser) {
+                showErrorModal('Please login to upload notes');
+                return;
+            }
+
+            if (selectedFiles.length === 0) {
+                showErrorModal('Please select a file to upload');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', selectedFiles[0]);
+            formData.append('title', document.getElementById('noteTitle').value);
+            formData.append('subject', document.getElementById('noteSubject').value);
+            formData.append('semester', document.getElementById('noteSemester').value);
+            formData.append('description', document.getElementById('noteDescription').value);
+
+            try {
+                const response = await fetch(`${API_BASE}/notes`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Reset form
+                    document.getElementById('uploadForm').reset();
+                    document.getElementById('selectedFiles').classList.add('hidden');
+                    selectedFiles = [];
+                    
+                    showSuccessModal('Your notes have been uploaded successfully!');
+                    loadStats(); // Refresh stats
+                } else {
+                    showErrorModal(data.error || 'Upload failed');
+                }
+            } catch (error) {
+                showErrorModal('Network error during upload');
+            }
+        }
+
+        function initializeUploadForm() {
+            const uploadForm = document.getElementById('uploadForm');
+            if (uploadForm) {
+                uploadForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    uploadNote();
+                });
+            }
+        }
+
+        // Download functionality
+        async function downloadNote(noteId) {
+            try {
+                const response = await fetch(`${API_BASE}/notes/${noteId}/download`);
+                
+                if (response.ok) {
+                    // Get filename from response headers
+                    const contentDisposition = response.headers.get('Content-Disposition');
+                    let filename = 'note.pdf';
+                    if (contentDisposition) {
+                        const filenameMatch = contentDisposition.match(/filename="(.+)"/);
+                        if (filenameMatch) {
+                            filename = filenameMatch[1];
+                        }
+                    }
+                    
+                    // Create blob and download
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                    
+                    showSuccessModal(`Downloading "${filename}"...`);
+                    
+                    // Refresh the display if we're in browse mode
+                    if (!document.getElementById('browse').classList.contains('hidden')) {
+                        loadNotes(currentPage);
+                    }
+                } else {
+                    showErrorModal('Download failed');
+                }
+            } catch (error) {
+                showErrorModal('Network error during download');
+            }
+        }
+
+        // Rating functionality
+        async function rateNote(noteId) {
+            if (!currentUser) {
+                showErrorModal('Please login to rate notes');
+                return;
+            }
+
+            const rating = prompt('Please rate this note (1-5 stars):');
+            if (!rating || isNaN(rating) || rating < 1 || rating > 5) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/notes/${noteId}/rate`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ rating: parseInt(rating) })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showSuccessModal(`Rating submitted! Average rating: ${data.average_rating}`);
+                    // Refresh the display
+                    if (!document.getElementById('browse').classList.contains('hidden')) {
+                        loadNotes(currentPage);
+                    }
+                } else {
+                    showErrorModal(data.error || 'Rating failed');
+                }
+            } catch (error) {
+                showErrorModal('Network error during rating');
+            }
+        }
+
+        // Display user uploads in profile
+        function displayUserUploads() {
+            const myUploadsContainer = document.getElementById('myUploads');
+            myUploadsContainer.innerHTML = '';
+
+            if (userUploads.length === 0) {
+                myUploadsContainer.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <i class="fas fa-file-alt text-4xl mb-4"></i>
+                        <p>You haven't uploaded any notes yet.</p>
+                        <button onclick="showSection('upload')" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Upload Your First Note
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            userUploads.forEach(note => {
+                const uploadItem = document.createElement('div');
+                uploadItem.className = 'flex items-center justify-between p-4 border border-gray-200 rounded-lg';
+                uploadItem.innerHTML = `
+                    <div>
+                        <h4 class="font-medium text-gray-900">${note.title}</h4>
+                        <p class="text-sm text-gray-600">${note.subject.replace('-', ' ')} • Semester ${note.semester}</p>
+                        <p class="text-xs text-gray-500">Uploaded on ${new Date(note.upload_date).toLocaleDateString()}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm font-medium">${note.download_count} downloads</p>
+                        <div class="flex items-center text-xs text-gray-500">
+                            <i class="fas fa-star text-yellow-500 mr-1"></i>
+                            <span>${note.rating.toFixed(1)}</span>
+                        </div>
+                    </div>
+                `;
+                myUploadsContainer.appendChild(uploadItem);
+            });
+        }
+
+        // Modal functions
+        function showSuccessModal(message) {
+            document.getElementById('successMessage').textContent = message;
+            document.getElementById('successModal').querySelector('i').className = 'fas fa-check-circle text-green-500 text-4xl mb-4';
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('successModal').classList.remove('flex');
+        }
+
+        // Form event listeners
+        function initializeForms() {
+            // Login form
+            const loginForm = document.getElementById('loginForm');
+            if (loginForm) {
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const username = document.getElementById('loginUsername').value;
+                    const password = document.getElementById('loginPassword').value;
+                    login(username, password);
+                });
+            }
+
+            // Register form
+            const registerForm = document.getElementById('registerForm');
+            if (registerForm) {
+                registerForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const userData = {
+                        username: document.getElementById('registerUsername').value,
+                        email: document.getElementById('registerEmail').value,
+                        password: document.getElementById('registerPassword').value,
+                        full_name: document.getElementById('registerFullName').value,
+                        role: document.getElementById('registerRole').value
+                    };
+                    register(userData);
+                });
+            }
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('dashboard');
+            initializeFileUpload();
+            initializeUploadForm();
+            initializeForms();
+            loadStats();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97ee5cbb1105f8eb',t:'MTc1NzgzNjk0OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
